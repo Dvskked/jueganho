@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shooter Cyber-TopDown</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="ui-overlay">
+            <div class="ui-element">
+                <div>MAPA: <span id="txt-mapa">1</span>/10 (<span id="txt-map-name">Zona Inicial</span>)</div>
+                <div id="player-hp-bar"><div id="player-hp-fill"></div></div>
+                <div style="font-size: 11px; margin-top:2px;">HP: <span id="txt-hp">200</span>/1</div>
+            </div>
+            <div class="ui-element" style="text-align: right;">
+                <div style="color: #00f0ff; font-size: 18px;">CRÉDITOS: $<span id="txt-cash">0</span></div>
+                <div style="color: #7ee787; font-size: 11px;">Bajas Totales: <span id="txt-kills">0</span></div>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="750" height="520"></canvas>
+    </div>
+
+    <div id="shop-container">
+        <h2>Cyber Armería</h2>
+        <div id="weapon-list"></div>
+    </div>
+
+    <script src="js/bullet.js"></script>
+    <script src="js/enemy.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
