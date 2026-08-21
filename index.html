@@ -3,34 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shooter Cyber-TopDown</title>
+
+    <!-- ===== SEO ===== -->
+    <title>Neón Letal | Shooter Arcade Cyberpunk Gratis en tu Navegador</title>
+    <meta name="description" content="Neón Letal: shooter arcade top-down cyberpunk gratis y sin instalación. Sobrevive 10 distritos, desbloquea 40 armas, encadena combos y bate tu récord. Juega ya.">
+    <meta name="keywords" content="juego shooter navegador, juego cyberpunk, shooter top down, juego arcade gratis, juego html5 canvas, neón letal, juego permadeath">
+    <meta name="author" content="Neón Letal">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#05070f">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Neón Letal | Shooter Arcade Cyberpunk">
+    <meta property="og:description" content="Sobrevive 10 distritos, desbloquea 40 armas y domina el sistema de combos en este shooter arcade top-down gratuito.">
+    <meta property="og:site_name" content="Neón Letal">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Neón Letal | Shooter Arcade Cyberpunk">
+    <meta name="twitter:description" content="Shooter arcade top-down gratis: 10 distritos, 40 armas y combos letales directo en tu navegador.">
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+
+    <!-- Tipografías (con fallback a fuentes del sistema si no hay conexión) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Datos estructurados Schema.org -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Neón Letal",
+        "description": "Shooter arcade top-down cyberpunk con permadeath, 10 distritos, 40 armas y sistema de combos.",
+        "genre": ["Shooter", "Arcade", "Acción"],
+        "gamePlatform": "Navegador web",
+        "applicationCategory": "Game",
+        "operatingSystem": "Cualquiera",
+        "playMode": "SinglePlayer",
+        "inLanguage": "es"
+    }
+    </script>
 </head>
 <body>
 
-    <div id="game-container">
-        <div id="ui-overlay">
-            <div class="ui-element">
-                <div>MAPA: <span id="txt-mapa">1</span>/10 (<span id="txt-map-name">Zona Inicial</span>)</div>
-                <div id="player-hp-bar"><div id="player-hp-fill"></div></div>
-                <div style="font-size: 11px; margin-top:2px;">HP: <span id="txt-hp">200</span>/1</div>
-            </div>
-            <div class="ui-element" style="text-align: right;">
-                <div style="color: #00f0ff; font-size: 18px;">CRÉDITOS: $<span id="txt-cash">0</span></div>
-                <div style="color: #7ee787; font-size: 11px;">Bajas Totales: <span id="txt-kills">0</span></div>
-            </div>
+    <header class="site-header">
+        <div class="brand">
+            <h1 class="glitch" data-text="NEÓN LETAL">NEÓN LETAL</h1>
+            <p class="tagline">Shooter arcade cyberpunk · Sobrevive a los 10 distritos</p>
         </div>
-        <canvas id="gameCanvas" width="750" height="520"></canvas>
-    </div>
+        <button id="btn-mute" class="btn-ghost btn-small" type="button" aria-label="Activar o silenciar sonido">🔊 SONIDO</button>
+    </header>
 
-    <div id="shop-container">
-        <h2>Cyber Armería</h2>
-        <div id="weapon-list"></div>
-    </div>
+    <main>
+        <!-- ================= ARENA DE JUEGO ================= -->
+        <section id="arena" class="arena-layout" aria-label="Arena de juego">
 
+            <div id="game-container">
+                <canvas id="gameCanvas" width="960" height="540" aria-label="Área de juego Neón Letal"></canvas>
+
+                <!-- HUD superpuesto -->
+                <div id="ui-overlay" aria-hidden="true">
+                    <div class="hud-panel" id="hud-left">
+                        <p class="map-line">DISTRITO <span id="txt-map-num">1</span>/10 · <span id="txt-map-name">Suburbios de Neón</span></p>
+                        <div class="progress-track"><div id="map-progress-fill"></div></div>
+                        <span id="map-progress-label">0/20 bajas</span>
+                        <div class="hp-row">
+                            <div class="hp-track"><div id="hp-fill"></div></div>
+                            <span id="hp-text">100/100</span>
+                        </div>
+                    </div>
+                    <div class="hud-panel right" id="hud-right">
+                        <p class="score-line">PUNTOS <span id="txt-score">0</span></p>
+                        <p class="cash-line">$<span id="txt-cash">0</span></p>
+                        <p class="kills-line">BAJAS <span id="txt-kills">0</span></p>
+                    </div>
+                    <div id="combo-badge">COMBO ×1.0</div>
+                </div>
+
+                <p id="weapon-tag">ARMA: <span id="weapon-name">Pistola de Cadete</span> · <span id="weapon-dps">60 dps</span></p>
+                <canvas id="minimap" width="160" height="120" aria-label="Minimapa del distrito"></canvas>
+
+                <!-- Efectos de pantalla -->
+                <div class="scanlines" aria-hidden="true"></div>
+                <div class="vignette" id="vignette" aria-hidden="true"></div>
+
+                <!-- Banner de cambio de distrito -->
+                <div id="map-banner" role="status">
+                    <p class="banner-title" id="banner-title">DISTRITO 2</p>
+                    <p class="banner-sub" id="banner-sub">Fábrica Abandonada</p>
+                </div>
+
+                <!-- Pantalla de inicio -->
+                <div class="screen" id="screen-start">
+                    <h2>PROTOCOLO DE SUPERVISIÓN</h2>
+                    <p class="briefing">Los distritos han caído bajo control hostil. Elimina todo lo que se mueva,
+                        compra armamento en la <strong>Cyber Armería</strong> y llega al <strong>Nexo Central</strong>.
+                        Si mueres, el progreso se borra. Solo tus récords sobreviven.</p>
+                    <ul class="controls-mini">
+                        <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> moverte</li>
+                        <li><kbd>RATÓN</kbd> apuntar y mantener clic para disparar</li>
+                        <li><kbd>ESPACIO</kbd> dash de emergencia</li>
+                        <li><kbd>P</kbd> pausa</li>
+                    </ul>
+                    <button id="btn-start" class="btn-primary" type="button">▶ INICIAR SIMULACIÓN</button>
+                    <p class="start-best">Mejor puntuación: <span id="start-best-score">0</span> · Mejores bajas: <span id="start-best-kills">0</span></p>
+                </div>
+
+                <!-- Pantalla de pausa -->
+                <div class="screen hidden" id="screen-pause">
+                    <h2>PAUSA</h2>
+                    <p class="briefing">La simulación está congelada. Los enemigos te esperan.</p>
+                    <button id="btn-resume" class="btn-primary" type="button">CONTINUAR</button>
+                    <button id="btn-restart-pause" class="btn-ghost" type="button">REINICIAR PARTIDA</button>
+                </div>
+
+                <!-- Pantalla de fin de partida -->
+                <div class="screen hidden" id="screen-gameover">
+                    <h2 class="go-title">SIMULACIÓN TERMINADA</h2>
+                    <p id="go-record" class="new-record hidden">★ ¡NUEVO RÉCORD! ★</p>
+                    <dl class="go-stats">
+                        <div><dt>Puntuación</dt><dd id="go-score">0</dd></div>
+                        <div><dt>Bajas</dt><dd id="go-kills">0</dd></div>
+                        <div><dt>Distrito</dt><dd id="go-map">1</dd></div>
+                        <div><dt>Récord</dt><dd id="go-best">0</dd></div>
+                    </dl>
+                    <button id="btn-restart" class="btn-primary" type="button">↻ NUEVA SIMULACIÓN</button>
+                </div>
+            </div>
+
+            <!-- ================= TIENDA ================= -->
+            <aside id="shop-container" aria-label="Tienda de armas">
+                <h2>CYBER ARMERÍA</h2>
+                <p class="shop-hint">Cada baja paga créditos. Los combos multiplican las ganancias.</p>
+                <div id="weapon-list"></div>
+            </aside>
+        </section>
+
+        <!-- ================= GUÍA EN PÁGINA (CONTENIDO SEO) ================= -->
+        <section id="como-jugar" class="content-section">
+            <h2>Cómo jugar a Neón Letal</h2>
+            <article>
+                <h3>Controles</h3>
+                <table class="controls-table">
+                    <tbody>
+                        <tr><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> o flechas</td><td>Moverte por el distrito</td></tr>
+                        <tr><td><kbd>RATÓN</kbd></td><td>Apuntar</td></tr>
+                        <tr><td><kbd>CLIC IZQUIERDO</kbd> (mantener)</td><td>Disparar de forma automática</td></tr>
+                        <tr><td><kbd>ESPACIO</kbd> o <kbd>MAYÚS</kbd></td><td>Dash: impulso rápido con invulnerabilidad breve</td></tr>
+                        <tr><td><kbd>P</kbd> o <kbd>ESC</kbd></td><td>Pausa</td></tr>
+                        <tr><td><kbd>M</kbd></td><td>Silenciar / activar sonido</td></tr>
+                    </tbody>
+                </table>
+            </article>
+            <article>
+                <h3>Mecánicas clave</h3>
+                <ul>
+                    <li><strong>Combos:</strong> mata enemigos en menos de 2 segundos para multiplicar los créditos hasta ×3.</li>
+                    <li><strong>Orbes de vida:</strong> los enemigos caídos pueden soltar orbes verdes que curan 30 HP.</li>
+                    <li><strong>Regeneración:</strong> si evitas recibir daño durante 3 segundos, recuperas vida poco a poco.</li>
+                    <li><strong>Economía arriesgada:</strong> cuanto más avances de distrito, más pagan por baja.</li>
+                    <li><strong>Permadeath:</strong> al morir la partida termina; solo tu mejor puntuación queda guardada en este navegador.</li>
+                </ul>
+            </article>
+            <article>
+                <h3>Bestiario</h3>
+                <ul class="bestiary">
+                    <li><span class="dot dot-grunt"></span><strong>Persecutor:</strong> equilibrado y persistente. El pan de cada día.</li>
+                    <li><span class="dot dot-runner"></span><strong>Velocitario:</strong> pequeño, rapidísimo y frágil. Priorízalo o te flanqueará.</li>
+                    <li><span class="dot dot-tank"></span><strong>Coloso:</strong> lento, enorme y devastador. Usa el dash y mantén distancia.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="distritos" class="content-section">
+            <h2>Los 10 distritos de Neón Letal</h2>
+            <p>Cada distrito se desbloquea acumulando bajas y aumenta la resistencia, la velocidad y la recompensa enemiga.</p>
+            <ol class="distritos-list">
+                <li><strong>Suburbios de Neón</strong> — inicio (0 bajas)</li>
+                <li><strong>Fábrica Abandonada</strong> — 20 bajas</li>
+                <li><strong>Laboratorios Clandestinos</strong> — 45 bajas</li>
+                <li><strong>Estación de Carga</strong> — 75 bajas</li>
+                <li><strong>Hangar del Núcleo</strong> — 115 bajas</li>
+                <li><strong>Distrito Financiero</strong> — 165 bajas</li>
+                <li><strong>Plataforma Orbital</strong> — 225 bajas</li>
+                <li><strong>Ruinas Ciber-Tropicales</strong> — 300 bajas</li>
+                <li><strong>Refinería de Plasma</strong> — 400 bajas</li>
+                <li><strong>El Nexo Central</strong> — 550 bajas</li>
+            </ol>
+        </section>
+
+        <section id="faq" class="content-section">
+            <h2>Preguntas frecuentes</h2>
+            <article>
+                <h3>¿Es gratis? ¿Necesito instalar algo?</h3>
+                <p>Totalmente gratis y sin instalación: abre <code>index.html</code> en cualquier navegador moderno y juega.</p>
+            </article>
+            <article>
+                <h3>¿Se guarda mi progreso?</h3>
+                <p>No: Neón Letal es de <em>permadeath</em>. Al morir, la partida se pierde. Tu mejor puntuación y tus mejores bajas sí quedan guardadas localmente.</p>
+            </article>
+            <article>
+                <h3>¿Funciona en móvil o tablet?</h3>
+                <p>El juego está diseñado para teclado y ratón. En pantallas táctiles no hay controles compatibles por ahora.</p>
+            </article>
+            <article>
+                <h3>¿Qué arma me conviene comprar primero?</h3>
+                <p>En distritos 1-3 prioriza cadencia (MK bajos). A partir del distrito 4, ahorra para armas de tier Épico o superior: el daño por disparo marca la diferencia contra Colosos.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>Neón Letal — hecho con HTML5 Canvas, CSS y JavaScript vanilla, sin dependencias.</p>
+    </footer>
+
+    <noscript><p class="noscript-msg">Este juego necesita JavaScript activado para funcionar.</p></noscript>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
     <script src="js/bullet.js"></script>
     <script src="js/enemy.js"></script>
     <script src="js/player.js"></script>
+    <script src="js/ui.js"></script>
     <script src="js/game.js"></script>
 </body>
 </html>
